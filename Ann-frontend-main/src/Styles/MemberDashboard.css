@@ -1,0 +1,258 @@
+/* ================================
+   LIGHT + DARK THEME TOKENS
+=================================== */
+
+/* ---- Light ---- */
+:root{
+  --bg:#f5f6fa;
+  --surface:#f5f5f5;        /* whitesmoke */
+  --ink:#0f172a;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+
+  --blue:#007bff;
+  --green:#16a34a;
+  --red:#dc2626;
+
+  --shadow-xs:0 2px 6px rgba(15,23,42,.06);
+  --shadow-sm:0 8px 20px rgba(19, 42, 95, 0.08);
+}
+
+/* ---- Dark ---- */
+.dark{
+  --bg:#0f172a;
+  --surface:#1e293b;        /* dark card */
+  --ink:#f8fafc;
+  --muted:#94a3b8;
+  --line:#334155;
+
+  --blue:#60a5fa;
+  --green:#34d399;
+  --red:#f87171;
+
+  --shadow-xs:0 2px 6px rgba(0,0,0,.55);
+  --shadow-sm:0 8px 20px rgba(0,0,0,.65);
+}
+
+/* ---------- Base ---------- */
+html,body,#root{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  margin:0;
+  font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  transition: background .25s ease, color .25s ease;
+}
+
+.dashboard{
+  padding:24px;
+  min-height:100vh;
+}
+
+/* ---------- Header bar ---------- */
+.dash-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.welcome {
+  font-size: 28px;     /* match MyTasks title */
+  font-weight: 800;    /* bold like MyTasks */
+  margin: 0 0 6px;     /* same spacing */
+}
+
+
+button.theme-toggle{
+  padding:8px 14px;
+  font-size:14px;
+  font-weight:600;
+  border:none;
+  border-radius:10px;
+  background:var(--blue);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:var(--shadow-xs);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+button.theme-toggle:hover{
+  transform:none;            /* subtle: no lift */
+  box-shadow:var(--shadow-sm);
+  opacity:.95;
+}
+
+/* ---------- Top Row: KPI Cards (3-up) ---------- */
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(220px,1fr));
+  gap:18px;
+  margin-bottom:22px;
+}
+
+.card{
+  background:var(--surface);           /* whitesmoke (light) / dark surface */
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:var(--shadow-xs);
+  transition: box-shadow .18s ease, background .25s ease, border-color .25s ease;
+}
+
+/* ---- Disable hover lift/shadow bump ---- */
+.card:hover{
+  transform: none !important;
+  box-shadow: var(--shadow-xs) !important;
+}
+
+.card h3{
+  font-size:14px;
+  font-weight:600;
+  color:var(--muted);
+  margin:0 0 10px;
+  letter-spacing:.3px;
+  text-transform: uppercase;
+}
+
+.card p{
+  font-size:30px;
+  font-weight:800;
+  margin:0;
+  line-height:1.15;
+  letter-spacing:.2px;
+}
+
+.balance p{ color:var(--blue); }
+.income  p{ color:var(--green); }
+.expenses p{ color:var(--red); }
+
+/* subtle colored top bars */
+.balance{  border-top:3px solid color-mix(in srgb, var(--blue) 70%, transparent); }
+.income{   border-top:3px solid color-mix(in srgb, var(--green) 70%, transparent); }
+.expenses{ border-top:3px solid color-mix(in srgb, var(--red) 70%, transparent); }
+
+/* ---------- Second Row: Chart + Updates ---------- */
+/* Keep Pie Chart on the LEFT and Updates on the RIGHT in desktop */
+.row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "chart updates";
+  gap:18px;
+  margin-top:6px;
+}
+
+.row .chart{   grid-area: chart; }
+.row .updates{ grid-area: updates; }
+
+.row .chart,
+.row .updates{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:var(--shadow-xs);
+}
+
+.row .chart h3,
+.row .updates h3{
+  font-size:16px;
+  font-weight:700;
+  margin:0 0 12px;
+  color:var(--ink);
+}
+
+/* Chart sizing */
+.chart .chart-container{
+  height:320px;              /* keep PieChart stable */
+  max-height:320px;
+}
+
+/* ---------- Recent Updates: neat timeline ---------- */
+.updates{
+  display:flex;
+  flex-direction:column;
+}
+
+.updates ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+  max-height:320px;
+  overflow:auto;
+  scrollbar-width: thin;
+}
+
+.updates li{
+  position:relative;
+  padding:12px 12px 12px 26px;
+  background: color-mix(in srgb, var(--surface) 88%, #ffffff 12%);
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:14px;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+
+.updates li::before{
+  content:"";
+  position:absolute;
+  left:10px;
+  top:17px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#9ca3af;
+}
+
+.updates li[id^="inc-"]::before{ background: var(--green); }
+.updates li[id^="exp-"]::before{ background: var(--red); }
+
+.updates li:last-child{ margin-bottom:0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px){
+  .row{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "chart"
+      "updates";
+  }
+  .chart .chart-container,
+  .updates ul{ height:300px; max-height:300px; }
+}
+
+@media (max-width: 768px){
+  .cards{ grid-template-columns: 1fr; }
+  .card p{ font-size:28px; }
+  .dash-header{ flex-direction:column; align-items:flex-start; gap:10px; }
+}
+
+/* Recent Task Updates Table */
+.updates-table table.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.updates-table table th,
+.updates-table table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.updates-table table th {
+  background-color: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.updates-table table tr:hover {
+  background-color: color-mix(in srgb, var(--surface) 90%, var(--blue) 10%);
+}
+
+.updates-table table td {
+  color: var(--ink);
+}

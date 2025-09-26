@@ -1,0 +1,191 @@
+.tm-container {
+  padding: 20px;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.tm-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.tm-subtitle {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Top Cards */
+.tm-top-cards {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tm-overview-card,
+.tm-add-card {
+  flex: 1 1 280px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tm-overview-amount {
+  font-size: 28px;
+  color: var(--red);
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.tm-add-btn {
+  background: var(--red);
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: opacity 0.2s ease;
+}
+.tm-add-btn:hover { opacity: .95; }
+
+/* Users Table */
+.tm-users-table-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.tm-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.tm-users-table th,
+.tm-users-table td {
+  padding: 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.tm-btn-view {
+  background: #007bff;
+  color: white;
+  padding: 6px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tm-btn-delete {
+  background: #dc2626;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Modal */
+.tm-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tm-dialog {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Modal overlay */
+.tm-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal dialog */
+.tm-dialog {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* User Details card inside modal */
+.tm-user-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.tm-user-details p {
+  flex: 1 1 200px; /* each detail takes at least 200px */
+  margin: 0;
+}
+
+/* Tasks table inside modal */
+.tm-dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.tm-dialog th,
+.tm-dialog td {
+  padding: 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+}
+
+/* Close button */
+.tm-dialog button {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}

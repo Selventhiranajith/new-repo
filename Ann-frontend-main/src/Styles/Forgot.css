@@ -1,0 +1,164 @@
+/* Wrapper (reuse login design) */
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f4;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card */
+.login-box {
+  width: 850px;
+  height: auto; /* allow expand for OTP form */
+  min-height: 500px;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #fff 50%, #6a0dad 50%);
+}
+
+/* Left */
+.login-left {
+  flex: 1;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-left h2 {
+  color: #6a0dad;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* Logo row */
+.logo-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.auth-logo {
+  height: 50px;
+  object-fit: contain;
+}
+
+/* Forgot form */
+.forgot-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.forgot-form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  color: #000;
+  transition: 0.3s;
+}
+
+.forgot-form input:focus {
+  border-color: #6a0dad;
+  box-shadow: 0 0 6px rgba(106, 13, 173, 0.4);
+}
+
+/* OTP inputs */
+.otp-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.otp-inputs input {
+  width: 45px;
+  height: 50px;
+  text-align: center;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+.otp-inputs input:focus {
+  border-color: #6a0dad;
+  box-shadow: 0 0 6px rgba(106, 13, 173, 0.4);
+}
+
+/* Button */
+.forgot-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #6a0dad, #9d4edd);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.forgot-form button:hover {
+  background: linear-gradient(90deg, #9d4edd, #6a0dad);
+}
+
+/* Link-like button */
+.linklike {
+  background: none;
+  border: none;
+  color: #5008e0;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.linklike:hover {
+  text-decoration: underline;
+}
+
+/* Auth links */
+.switch-auth {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #06050a;
+}
+.switch-auth a {
+  color: #5008e0 !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.switch-auth a:hover {
+  text-decoration: underline;
+}
+
+/* Right */
+.login-right {
+  flex: 1;
+  padding: 60px 40px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.login-right h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .login-box {
+    flex-direction: column;
+    width: 95%;
+    background: #fff;
+  }
+  .login-right {
+    display: none;
+  }
+  .login-left {
+    padding: 40px 25px;
+  }
+}

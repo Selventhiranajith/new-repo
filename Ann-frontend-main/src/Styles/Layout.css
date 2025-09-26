@@ -1,0 +1,226 @@
+.layout {
+  display: flex;
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  padding: 20px;
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+  position: relative; 
+}
+
+.content.with-sidebar {
+  margin-left: 250px; 
+}
+/* 🔹 Clock / DateTime (Right Side) */
+.topbar-right {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.2);
+  min-width: 150px;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 5px rgba(255,255,255,0.6),
+               0 0 10px rgba(255,255,255,0.4);
+}
+
+
+/* Hamburger button */
+.hamburger-btn {
+  font-size: 24px;
+  background: #222;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  position: relative;
+}
+
+.hamburger-btn:hover {
+  background: #444;
+}
+
+/* Overlay behind sidebar on mobile */
+@media (max-width: 768px) {
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 900;
+    display: none;
+  }
+
+  .overlay.show {
+    display: block;
+  }
+}
+
+
+.sidebar{
+  background: var(--surface);
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+  overflow: auto;                
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .border-bottom{ border-bottom:1px solid var(--line) !important; }
+.sidebar .border-top{    border-top:1px solid var(--line) !important; }
+.sidebar .text-muted{    color: var(--muted) !important; }
+
+.sidebar-nav{ display:flex; flex-direction:column; gap:6px; padding:12px 0; }
+
+.sidebar .nav-item{
+  all: unset;                    
+  display:flex; align-items:center; gap:10px;
+  width:100%; padding:10px 14px;
+  border-radius:8px; cursor:pointer;
+  color: var(--ink);
+}
+.sidebar .nav-item:hover{
+  background: var(--green);
+  color:#fff;
+}
+.sidebar .nav-item.active{
+  background: var(--blue);
+  color:#fff;
+  font-weight:600;
+}
+
+.sidebar {
+  height: 100vh;       /* already fixed full height */
+  overflow: hidden;    /* 🚫 scroll disable */
+}
+
+
+
+@media (min-width: 768px) {
+  .hamburger-btn {
+    display: none;
+  }
+}
+
+.layout {
+  display: flex;
+  flex-direction: column; /* Topbar first, then main */
+  height: 100vh;
+}
+
+/* Top bar */
+.topbar {
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  padding: 12px 20px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.topbar .project-name {
+  margin: 0;
+}
+
+/*  Main (Sidebar + Content) */
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar stays under topbar */
+.sidebar {
+  width: 250px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Mobile fixes */
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    top: 56px; /* height of topbar */
+    left: 0;
+    height: calc(100% - 56px);
+    z-index: 1000;
+    background: var(--surface);
+  }
+
+  .content.with-sidebar {
+    margin-left: 0;
+  }
+}
+
+/*  Top bar */
+.topbar {
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  padding: 12px 20px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* 👈 center content */
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+/*  Wrapper for project name + images */
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar .project-name {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/*  Images */
+.topbar-img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%; /* optional */
+}
+
+/* Hamburger stays left */
+.hamburger-btn {
+  position: absolute;
+  left: 20px;
+}

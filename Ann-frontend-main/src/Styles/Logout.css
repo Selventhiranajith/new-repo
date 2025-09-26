@@ -1,0 +1,170 @@
+/* =======================
+   Logout Page (Theme)
+======================= */
+
+.logout-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.logout-card {
+  background: var(--surface);
+  padding: 20px 30px;
+  border-radius: 12px;
+  width: 100%;
+  margin-bottom: 70px;
+  margin-right: 20px;
+  max-width: 700px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: var(--blue); /* Sidebar blue */
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.profile-section h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.username {
+  color: var(--muted);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+/* Summary Box */
+.summary-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.income, .expense {
+  flex: 1 1 48%;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.income {
+  background: color-mix(in srgb, var(--green) 15%, var(--surface) 85%);
+  color: var(--green);
+}
+
+.expense {
+  background: color-mix(in srgb, var(--red) 15%, var(--surface) 85%);
+  color: var(--red);
+}
+
+/* Bottom Account Details Table */
+.account-details {
+  width: 100%;
+  text-align: left;
+}
+
+.account-details h3 {
+  color: var(--ink);
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.account-details table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-details td {
+  padding: 5px 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account-details td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  width: 40%;
+}
+
+/* Logout Button */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--blue);
+  border: none;
+  color: #fff;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.logout-btn:hover {
+  background: var(--red);
+}
+
+.logout-icon {
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.logout-btn:hover .logout-icon {
+  transform: rotate(20deg) scale(1.2);
+}
+
+/* Footer */
+.footer-text {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+/* Responsive */
+@media screen and (max-width: 700px) {
+  .summary-box {
+    flex-direction: column;
+  }
+  .income, .expense {
+    flex: 1 1 100%;
+  }
+}

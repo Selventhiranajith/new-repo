@@ -1,0 +1,216 @@
+/* ================================
+   LIGHT + DARK THEME TOKENS
+=================================== */
+
+/* ---- Light ---- */
+:root {
+  --bg: #f5f6fa;
+  --surface: #f5f5f5;
+  --ink: #0f172a;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+
+  --blue: #007bff;
+  --green: #16a34a;
+  --red: #dc2626;
+  --header-red: #dc2626; /* table header color light mode */
+
+  --amber: #f59e0b;
+  --violet: #8b5cf6;
+  --teal: #10b981;
+  --light-blue: #0ea5e9;
+
+  --shadow-xs: 0 2px 6px rgba(15,23,42,.06);
+  --shadow-sm: 0 8px 20px rgba(19,42,95,.08);
+}
+
+/* ---- Dark ---- */
+.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --line: #334155;
+
+  --blue: #60a5fa;
+  --green: #34d399;
+  --red: #f87171;
+  --header-red: #f87171; /* table header color dark mode */
+
+  --amber: #fbbf24;
+  --violet: #a78bfa;
+  --teal: #2dd4bf;
+  --light-blue: #38bdf8;
+
+  --shadow-xs: 0 2px 6px rgba(0,0,0,.55);
+  --shadow-sm: 0 8px 20px rgba(0,0,0,.65);
+}
+
+/* ---------- Base ---------- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  transition: background .25s ease, color .25s ease;
+}
+
+.dashboard {
+  padding: 24px;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.welcome {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: .2px;
+}
+
+button.theme-toggle {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+
+button.theme-toggle:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  opacity: .95;
+}
+
+/* ---------- KPI Cards ---------- */
+.tm-top-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.tm-overview-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+  border-left: 4px solid transparent;
+  transition: box-shadow .18s ease, background .25s ease, transform .18s ease;
+}
+
+.tm-overview-card:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.tm-overview-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 10px;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+.tm-overview-amount {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.15;
+}
+
+/* ---------- KPI Card Status Colors ---------- */
+.tm-overview-card.total { border-left-color: var(--blue); color: var(--blue); }
+.tm-overview-card.completed { border-left-color: var(--green); color: var(--green); }
+.tm-overview-card.pending { border-left-color: var(--blue); color: var(--blue); }
+.tm-overview-card.inprogress { border-left-color: var(--amber); color: var(--amber); }
+.tm-overview-card.onhold { border-left-color: var(--violet); color: var(--violet); }
+.tm-overview-card.incomplete { border-left-color: var(--red); color: var(--red); }
+.tm-overview-card.start { border-left-color: var(--light-blue); color: var(--light-blue); }
+.tm-overview-card.testing { border-left-color: var(--teal); color: var(--teal); }
+
+/* ---------- Tables ---------- */
+.row-tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.table-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-card th,
+.table-card td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.table-card th {
+  color: var(--header-red); /* theme-aware header color */
+  font-weight: 600;
+}
+
+.table-card tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .row-tables {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-top-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tm-top-cards {
+    grid-template-columns: 1fr;
+  }
+}
